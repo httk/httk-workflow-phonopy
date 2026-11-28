@@ -25,7 +25,7 @@ def _file(record, path: Path) -> FileRecord:
         path.resolve().relative_to(record.workspace_root.resolve()).as_posix(),
         path.name,
         size=path.stat().st_size,
-        media_type=_MEDIA_TYPES.get(path.name, "application/octet-stream"),
+        media_type=_MEDIA_TYPES.get(path.name),
         sha256=sha256_file(path),
     )
 

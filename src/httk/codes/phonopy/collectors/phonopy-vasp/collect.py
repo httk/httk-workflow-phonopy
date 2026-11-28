@@ -9,22 +9,13 @@ from pathlib import Path, PurePosixPath
 
 from httk.codes.vasp.collect import read_structure, structure_precision
 from httk.core import FileRecord
-from httk.core.datastream.compression import split_compression_suffix
-from httk.core.digests import sha256_file
 from httk.workflow.collecting import JobRecord, existing_file
 
 
 def _file(where: PurePosixPath, path: Path, media_type: str | None) -> FileRecord:
     """Describe one dataset file of the directory *where*, relative to the swept root."""
 
-    compressed = split_compression_suffix(path.name)[1] is not None
-    return FileRecord(
-        (where / path.name).as_posix(),
-        path.name,
-        size=path.stat().st_size,
-        media_type="application/octet-stream" if compressed or media_type is None else media_type,
-        sha256=sha256_file(path),
-    )
+    return FileRecord.from_file(path, (where / path.name).as_posix(), media_type=media_type)
 
 
 def collect(record: JobRecord) -> dict[str, object]:
