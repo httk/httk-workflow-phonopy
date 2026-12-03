@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "httk-workflow-phonopy"
-version = "0.1.0"
+version = "0.5.0"
 description = "phonopy support for httk₂ workflows: a code-neutral phonon workflow and phonopy calculation collectors."
 readme = "README.md"
 license = "AGPL-3.0-or-later"
@@ -12,9 +12,9 @@ license-files = ["LICENSE"]
 requires-python = ">=3.12"
 authors = [{ name = "Rickard Armiento", email = "gitcommits@armiento.net" }]
 dependencies = [
-  "httk-core>=2.1.2,<3",
-  "httk-workflow>=2.1.1,<3",
-  "httk-workflow-vasp>=0.1.0,<1",
+  "httk-core>=2.1.5,<3",
+  "httk-workflow>=2.1.5,<3",
+  "httk-workflow-vasp>=0.5.0,<1",
 ]
 keywords = [
   "Lattice Dynamics",
@@ -58,8 +58,8 @@ dev = [
 ]
 # What the phonopy.phonons tests run (they skip without it): the workflow's runtime needs and the EMT callee's ASE.
 ci = [
-  "httk-atomistic>=2.1.2,<3",
-  "httk-analyse>=2.1.0,<3",
+  "httk-atomistic>=2.1.5,<3",
+  "httk-analyse>=2.1.5,<3",
   "phonopy>=2.20",
   "ase>=3.22",
 ]
