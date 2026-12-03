@@ -64,9 +64,11 @@ with:
   to the run of that directory.
 
 A `files` entry records the file's path relative to the swept root as its
-`url`, its name, its size and its SHA-256 digest, as stored on disk. The media
-type is `application/yaml` for an uncompressed `phonopy_disp.yaml` and unset
-otherwise (compressed files and `FORCE_SETS`).
+`url`, its name, and the size and SHA-256 digest of the bytes stored on disk. A
+compressed file (`phonopy_disp.yaml.gz`, say) also records the SHA-256 of its
+decompressed content as `content_sha256`, and its media type is the
+compression's (`application/gzip`, `application/zstd`, ...). Otherwise the media
+type is `application/yaml` for `phonopy_disp.yaml` and unset for `FORCE_SETS`.
 
 Each displacement run is collected by the VASP static collector as on its own:
 its supercell as `initial_structure` and its `total_energy`, stored as a typed
@@ -164,6 +166,9 @@ numerically consistent (the same k-point mesh, smearing and remedies) is the
 binding's responsibility; the repository README lists the default's settings,
 the parameters and the outputs. Install the workflow with `httk plugin install` of
 the repository, or use it directly with `httk job new DIR`.
+A step whose manager was lost, for example one drained at the end of an
+allocation, is restarted: the package declares `[workflow.retry_policy]` with
+`retry_on = ["owner_lost"]` and at most three attempts per activation.
 
 ## Building blocks
 

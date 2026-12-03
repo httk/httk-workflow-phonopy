@@ -36,8 +36,13 @@ band structures); `phonopy.phonons` computes and records them for its own runs.
 ## Install
 
 ```console
-python -m pip install httk-workflow-phonopy
+python -m pip install "httk-workflow-phonopy @ git+https://github.com/httk/httk-workflow-phonopy"
 ```
+
+*httk-workflow-phonopy* is not on PyPI yet, so it is installed from its GitHub
+repository; the `httk2` metapackage has no extra for it (its only code
+extra is `httk2[vasp]`). pip installs its dependency *httk-workflow-vasp*
+from PyPI.
 
 Reading structures needs *httk-atomistic* as well, as for the VASP collectors.
 
@@ -89,8 +94,10 @@ Scope:
   states and the harmonic thermodynamics. Every force array used is kept in
   `phonons.json`, so a retried analysis reads the same values.
 
-Install the plugin from this repository (`httk plugin install .`) or use the
-package directly with `httk job new workflows/phonopy-phonons`.
+Install the plugin from this repository
+(`httk plugin install git+https://github.com/httk/httk-workflow-phonopy`, or
+`httk plugin install .` in a checkout) or use the package directly with
+`httk job new workflows/phonopy-phonons`.
 
 ### Binding the forces
 
