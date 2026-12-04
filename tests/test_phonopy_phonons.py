@@ -236,8 +236,8 @@ def _direct(record) -> tuple[dict, list[list[float]], list]:
     import numpy
     from ase import Atoms
     from ase.calculators.emt import EMT
-    from phonopy import Phonopy
-    from phonopy.interface.vasp import read_vasp
+    from phonopy import Phonopy  # pyright: ignore[reportMissingImports]
+    from phonopy.interface.vasp import read_vasp  # pyright: ignore[reportMissingImports]
 
     result = json.loads(record.result_file("phonons.json").read_text(encoding="utf-8"))
     phonon: Any = Phonopy(

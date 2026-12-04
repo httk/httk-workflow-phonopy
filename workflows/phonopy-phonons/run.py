@@ -132,9 +132,9 @@ def displace(a: Attempt) -> None:
         return
     try:
         import numpy
-        from phonopy import Phonopy
-        from phonopy.interface.vasp import read_vasp, write_vasp
-        from phonopy.structure.atoms import PhonopyAtoms
+        from phonopy import Phonopy  # pyright: ignore[reportMissingImports]
+        from phonopy.interface.vasp import read_vasp, write_vasp  # pyright: ignore[reportMissingImports]
+        from phonopy.structure.atoms import PhonopyAtoms  # pyright: ignore[reportMissingImports]
     except ImportError as exception:
         a.fail("phonons.analysis_unavailable", f"phonons need phonopy: {exception} (pip install phonopy)")
         return
@@ -375,9 +375,9 @@ def analyse(a: Attempt) -> None:
     result["children"] = records
     try:
         import numpy
-        import phonopy
+        import phonopy  # pyright: ignore[reportMissingImports]
         from httk.analyse.integrations.phonopy import harmonic_from_phonopy
-        from phonopy.file_IO import write_FORCE_SETS
+        from phonopy.file_IO import write_FORCE_SETS  # pyright: ignore[reportMissingImports]
     except ImportError as exception:
         a.fail(
             "phonons.analysis_unavailable",

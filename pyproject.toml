@@ -57,10 +57,12 @@ dev = [
   "pydoclint>=0.9,<1"
 ]
 # What the phonopy.phonons tests run (they skip without it): the workflow's runtime needs and the EMT callee's ASE.
+# phonopy requires h5py, which has no Python 3.15 wheels yet and builds only against a system HDF5: on 3.15 the
+# phonon tests skip until it does.
 ci = [
   "httk-atomistic>=2.1.5,<3",
   "httk-analyse>=2.1.5,<3",
-  "phonopy>=2.20",
+  "phonopy>=2.20; python_version < '3.15'",
   "ase>=3.22",
 ]
 docs = [
@@ -136,7 +138,7 @@ warn_unused_ignores = true
 # Optional peer integrations remain type-checked whenever those distributions
 # are installed; their absence must not break this module's own release gates.
 [[tool.mypy.overrides]]
-module = ["httk.atomistic", "httk.atomistic.*"]
+module = ["httk.atomistic", "httk.atomistic.*", "phonopy", "phonopy.*"]
 ignore_missing_imports = true
 
 [tool.pydoclint]
