@@ -36,13 +36,16 @@ band structures); `phonopy.phonons` computes and records them for its own runs.
 ## Install
 
 ```console
-python -m pip install "httk-workflow-phonopy @ git+https://github.com/httk/httk-workflow-phonopy"
+python -m pip install httk-workflow-phonopy
 ```
 
-*httk-workflow-phonopy* is not on PyPI yet, so it is installed from its GitHub
-repository; the `httk2` metapackage has no extra for it (its only code
-extra is `httk2[vasp]`). pip installs its dependency *httk-workflow-vasp*
-from PyPI.
+or, together with the rest of *httk₂*, through the metapackage's `phonopy` extra:
+
+```console
+python -m pip install "httk2[phonopy]"
+```
+
+Its dependency *httk-workflow-vasp* is installed with it.
 
 Reading structures needs *httk-atomistic* as well, as for the VASP collectors.
 
