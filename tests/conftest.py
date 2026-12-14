@@ -9,6 +9,10 @@ from pathlib import Path
 
 import pytest
 
+#: The ``tests/`` directory and the repository root, for tests that read repository files.
+TESTS_DIR = Path(__file__).resolve().parent
+REPO_ROOT = TESTS_DIR.parent
+
 
 @pytest.fixture(autouse=True)
 def _isolated_httk_config(tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch) -> None:

@@ -183,7 +183,9 @@ children are collected as child runs by their own workflow.
 
 `make test` runs the normal profile; `make ci` runs formatting, lint, both type
 checkers and the extended tests. The collector tests build a synthetic phonopy
-tree with VASP static runs and need neither phonopy nor VASP. The
-`phonopy.phonons` tests run real jobs with an ASE EMT callee and skip without
-phonopy and ASE; when the *workflows-examples* checkout sits beside this
+tree with VASP static runs and need neither phonopy nor VASP; the one that
+stores the results with *httk-store* is in `tests/integration/`, run by
+`make test-integration` (needs *httk-store*) or `make test-all`/`make ci-all`.
+The `phonopy.phonons` tests run real jobs with an ASE EMT callee and skip
+without phonopy and ASE; when the *workflows-examples* checkout sits beside this
 repository, they also run against its `ase.static`.

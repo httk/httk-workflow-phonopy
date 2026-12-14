@@ -17,10 +17,9 @@ import pytest
 
 pytest.importorskip("phonopy")
 pytest.importorskip("ase")
-pytest.importorskip("httk.atomistic")
-pytest.importorskip("httk.analyse")
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
+from conftest import REPO_ROOT
+
 PACKAGE = REPO_ROOT / "workflows" / "phonopy-phonons"
 ASE_STATIC = REPO_ROOT.parent / "workflows-examples" / "ase-static"
 STRUCTURE = "https://schemas.optimade.org/defs/v1.3/entrytypes/optimade/structures"
@@ -455,7 +454,6 @@ def test_the_default_must_be_installed(tmp_path: Path) -> None:
 
 @pytest.mark.skipif(not VASP_STATIC.is_dir(), reason="needs the workflows-vasp checkout beside this repository")
 def test_the_real_vasp_static_fits_the_slot_with_the_default_parameters(tmp_path: Path) -> None:
-    pytest.importorskip("httk.codes.vasp")
     installed, binding = _default_binding(tmp_path, VASP_STATIC)
     assert binding == {"workflow": installed, "parameters": DEFAULT_PARAMETERS}
 
